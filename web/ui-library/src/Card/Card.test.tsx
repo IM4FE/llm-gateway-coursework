@@ -41,4 +41,26 @@ describe('Card', () => {
     expect(card).toHaveClass('custom')
     expect(card).toHaveAttribute('data-tone', 'muted')
   })
+
+  it('renders the header when only part of the header props is set', () => {
+    const { unmount } = render(
+      <Card title="Только заголовок">
+        Содержимое
+      </Card>,
+    )
+
+    expect(screen.getByRole('heading', { name: 'Только заголовок' })).toBeInTheDocument()
+    expect(screen.getByText('Содержимое')).toBeInTheDocument()
+
+    unmount()
+
+    render(
+      <Card description="Только описание">
+        Содержимое
+      </Card>,
+    )
+
+    expect(screen.getByText('Только описание')).toBeInTheDocument()
+    expect(screen.queryByRole('heading')).toBeNull()
+  })
 })
